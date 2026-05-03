@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>喵咪MBTI测试 | 16型猫咪人格测试</title>
+<meta name="description" content="通过16道有趣的题目，测出你家猫咪的MBTI人格类型，更懂你的毛孩子！">
+<meta property="og:title" content="喵咪MBTI测试 - 测出你家猫咪的人格类型">
+<meta property="og:description" content="16道题读懂你家猫咪，附赠专属互动建议和16型猫咪图鉴！">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+:root {
+  --pink-50: #fff5f7;
+  --pink-100: #ffe4ec;
+  --pink-200: #ffc8d8;
+  --pink-300: #ffa8c0;
+  --pink-400: #ff85a8;
+  --pink-500: #ff6b9d;
+  --pink-600: #e8568a;
+  --cream: #fff9f0;
+  --cream-200: #fff0e0;
+  --brown: #6b4f47;
+  --brown-light: #9c7c73;
+  --gold: #f5c265;
+  --shadow: 0 8px 32px rgba(255, 107, 157, 0.15);
+  --shadow-hover: 0 12px 40px rgba(255, 107, 157, 0.25);
+}
+
+html, body {
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+  background: linear-gradient(135deg, #ffe4ec 0%, #fff5f7 50%, #fff0e0 100%);
+  background-attachment: fixed;
+  color: var(--brown);
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* Floating paw prints background */
+.bg-decoration {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.bg-decoration .paw {
+  position: absolute;
+  font-size: 24px;
+  opacity: 0.08;
+  animation: float 20s infinite linear;
+}
+@keyframes float {
+  0% { transform: translateY(110vh) rotate(0deg); }
+  100% { transform: translateY(-10vh) rotate(360deg); }
+}
+
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 20px 60px;
+  position: relative;
+  z-index: 1;
+}
+
+/* === HOMEPAGE === */
+.hero {
+  text-align: center;
+  padding: 40px 16px 32px;
+  animation: fadeInUp 0.8s ease;
+}
+.hero-emoji {
+  font-size: 80px;
+  margin-bottom: 12px;
+  display: inline-block;
+  animation: bounce 2s infinite ease-in-out;
+}
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+.hero h1 {
+  font-size: 36px;
+  background: linear-gradient(135deg, var(--pink-500), var(--pink-600));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 800;
+  margin-bottom: 12px;
+  letter-spacing: 1px;
+}
+.hero .subtitle {
+  font-size: 16px;
+  color: var(--brown-light);
+  margin-bottom: 8px;
+}
+.hero .badge {
+  display: inline-block;
+  background: white;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  color: var(--pink-500);
+  box-shadow: var(--shadow);
+  margin-top: 12px;
+}
+
+.intro-card {
+  background: white;
+  border-radius: 24px;
+  padding: 28px 24px;
+  margin: 24px 0;
+  box-shadow: var(--shadow);
+  animation: fadeInUp 0.8s ease 0.2s both;
+}
+.intro-card h2 {
+  font-size: 20px;
+  color: var(--pink-600);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.intro-card p {
+  color: var(--brown-light);
+  font-size: 15px;
+  line-height: 1.8;
+}
+.intro-features {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 20px;
+}
+.feature-item {
+  background: var(--pink-50);
+  border-radius: 16px;
+  padding: 16px 12px;
+  text-align: center;
+}
+.feature-item .icon { font-size: 28px; display: block; margin-bottom: 6px; }
+.feature-item .label { font-size: 13px; color: var(--brown); font-weight: 600; }
+
+.start-btn {
+  display: block;
+  width: 100%;
+  background: linear-gradient(135deg, var(--pink-400), var(--pink-500));
+  color: white;
+  border: none;
+  padding: 18px;
+  border-radius: 50px;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: all 0.3s;
+  letter-spacing: 1px;
+  margin-top: 24px;
+  font-family: inherit;
+}
+.start-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+.start-btn:active { transform: translateY(0); }
+
+.secondary-btn {
+  display: block;
+  width: 100%;
+  background: white;
+  color: var(--pink-500);
+  border: 2px solid var(--pink-200);
+  padding: 14px;
+  border-radius: 50px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-top: 12px;
+  font-family: inherit;
+}
+.secondary-btn:hover {
+  background: var(--pink-50);
+  border-color: var(--pink-400);
+}
+
+/* === QUIZ === */
+.quiz-page { display: none; animation: fadeIn 0.4s; }
+
+.progress-bar-container {
+  background: white;
+  border-radius: 50px;
+  height: 14px;
+  margin-bottom: 8px;
+  overflow: hidden;
+  box-shadow: inset 0 2px 4px rgba(255, 107, 157, 0.1);
+}
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--pink-300), var(--pink-500));
+  border-radius: 50px;
+  transition: width 0.5s ease;
+  width: 0%;
+}
+.progress-text {
+  text-align: center;
+  font-size: 13px;
+  color: var(--brown-light);
+  margin-bottom: 24px;
+}
+.progress-text .current { color: var(--pink-500); font-weight: 700; font-size: 16px; }
+
+.question-card {
+  background: white;
+  border-radius: 28px;
+  padding: 32px 24px;
+  box-shadow: var(--shadow);
+  animation: slideIn 0.5s ease;
+}
+.question-num {
+  display: inline-block;
+  background: var(--pink-100);
+  color: var(--pink-600);
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+.question-text {
+  font-size: 19px;
+  color: var(--brown);
+  font-weight: 600;
+  line-height: 1.7;
+  margin-bottom: 28px;
+}
+
+.options { display: flex; flex-direction: column; gap: 12px; }
+.option {
+  background: var(--pink-50);
+  border: 2px solid transparent;
+  border-radius: 18px;
+  padding: 18px 20px;
+  text-align: left;
+  font-size: 15px;
+  color: var(--brown);
+  cursor: pointer;
+  transition: all 0.25s;
+  font-family: inherit;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  line-height: 1.6;
+}
+.option:hover {
+  background: var(--pink-100);
+  border-color: var(--pink-300);
+  transform: translateX(4px);
+}
+.option.selected {
+  background: linear-gradient(135deg, var(--pink-400), var(--pink-500));
+  color: white;
+  border-color: var(--pink-500);
+  transform: scale(1.02);
+}
+.option-emoji { font-size: 24px; flex-shrink: 0; }
+
+.quiz-nav {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+.nav-btn {
+  flex: 1;
+  padding: 14px;
+  border-radius: 50px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  transition: all 0.3s;
+  font-family: inherit;
+}
+.nav-btn.prev {
+  background: white;
+  color: var(--brown-light);
+  border: 2px solid var(--pink-100);
+}
+.nav-btn.next {
+  background: linear-gradient(135deg, var(--pink-400), var(--pink-500));
+  color: white;
+  box-shadow: var(--shadow);
+}
+.nav-btn.prev:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.nav-btn.next:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* === RESULT === */
+.result-page { display: none; animation: fadeIn 0.6s; }
+
+.result-hero {
+  background: white;
+  border-radius: 28px;
+  padding: 36px 24px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  margin-bottom: 20px;
+  position: relative;
+  overflow: hidden;
+}
+.result-hero::before {
+  content: '';
+  position: absolute;
+  top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  background: radial-gradient(circle, var(--pink-100) 0%, transparent 60%);
+  z-index: 0;
+}
+.result-hero > * { position: relative; z-index: 1; }
+
+.result-emoji {
+  font-size: 100px;
+  display: inline-block;
+  animation: bounce 2s infinite ease-in-out;
+  margin-bottom: 12px;
+}
+.result-mbti {
+  font-size: 48px;
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--pink-500), var(--gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: 6px;
+  margin-bottom: 8px;
+}
+.result-name {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--brown);
+  margin-bottom: 8px;
+}
+.result-tagline {
+  font-size: 15px;
+  color: var(--pink-500);
+  font-weight: 600;
+  font-style: italic;
+}
+
+.result-section {
+  background: white;
+  border-radius: 24px;
+  padding: 24px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+.section-title {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--pink-600);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.section-content {
+  color: var(--brown);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.trait-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 12px;
+}
+.trait-tag {
+  background: var(--pink-50);
+  color: var(--pink-600);
+  padding: 10px 12px;
+  border-radius: 14px;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  border: 1px solid var(--pink-200);
+}
+
+.dimension-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 12px;
+}
+.dim-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.dim-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--brown);
+  width: 60px;
+  text-align: center;
+}
+.dim-label.left { color: var(--pink-500); }
+.dim-bar {
+  flex: 1;
+  height: 14px;
+  background: var(--pink-50);
+  border-radius: 50px;
+  position: relative;
+  overflow: hidden;
+}
+.dim-fill {
+  position: absolute;
+  top: 0; left: 0;
+  height: 100%;
+  background: linear-gradient(90deg, var(--pink-400), var(--pink-500));
+  border-radius: 50px;
+  transition: width 1s ease;
+}
+
+.tip-list {
+  list-style: none;
+  padding: 0;
+}
+.tip-list li {
+  padding: 12px 14px;
+  background: var(--cream-200);
+  border-radius: 14px;
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: var(--brown);
+  display: flex;
+  gap: 10px;
+  line-height: 1.7;
+}
+.tip-list li::before {
+  content: '🐾';
+  flex-shrink: 0;
+}
+
+.match-card {
+  background: linear-gradient(135deg, var(--pink-50), var(--cream-200));
+  border-radius: 18px;
+  padding: 20px;
+  text-align: center;
+  margin-top: 12px;
+}
+.match-card .match-mbti {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--pink-600);
+  letter-spacing: 4px;
+  margin-bottom: 4px;
+}
+.match-card .match-desc {
+  font-size: 13px;
+  color: var(--brown-light);
+}
+
+.action-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.share-btn {
+  background: linear-gradient(135deg, var(--pink-400), var(--pink-500));
+  color: white;
+  border: none;
+  padding: 16px;
+  border-radius: 50px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: all 0.3s;
+  font-family: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.share-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+
+/* === GALLERY === */
+.gallery-page { display: none; animation: fadeIn 0.4s; }
+.gallery-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+.gallery-header h2 {
+  font-size: 28px;
+  background: linear-gradient(135deg, var(--pink-500), var(--gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+.gallery-header p {
+  color: var(--brown-light);
+  font-size: 14px;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.gallery-item {
+  background: white;
+  border-radius: 20px;
+  padding: 16px 12px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: var(--shadow);
+}
+.gallery-item:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+.gallery-item .g-emoji { font-size: 44px; display: block; margin-bottom: 6px; }
+.gallery-item .g-mbti {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--pink-600);
+  letter-spacing: 2px;
+  margin-bottom: 4px;
+}
+.gallery-item .g-name {
+  font-size: 13px;
+  color: var(--brown);
+  font-weight: 600;
+}
+
+/* === MODAL === */
+.modal {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(107, 79, 71, 0.6);
+  z-index: 100;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeIn 0.3s;
+}
+.modal.active { display: flex; }
+.modal-content {
+  background: white;
+  border-radius: 28px;
+  padding: 28px 24px;
+  max-width: 420px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  position: relative;
+  animation: slideUp 0.4s ease;
+}
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: var(--pink-50);
+  border: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-size: 18px;
+  cursor: pointer;
+  color: var(--brown-light);
+  font-family: inherit;
+}
+
+/* === SHARE CARD === */
+#shareCardContainer {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(107, 79, 71, 0.85);
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+#shareCardContainer.active { display: flex; flex-direction: column; gap: 16px; }
+#shareCard {
+  width: 320px;
+  background: linear-gradient(135deg, #fff5f7, #ffe4ec);
+  border-radius: 24px;
+  padding: 32px 24px;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+.share-emoji { font-size: 80px; }
+.share-mbti {
+  font-size: 40px;
+  font-weight: 900;
+  color: var(--pink-600);
+  letter-spacing: 5px;
+  margin: 8px 0;
+}
+.share-name {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--brown);
+  margin-bottom: 12px;
+}
+.share-tagline {
+  font-size: 13px;
+  color: var(--pink-500);
+  font-style: italic;
+  margin-bottom: 16px;
+  padding: 0 10px;
+}
+.share-divider {
+  height: 1px;
+  background: var(--pink-200);
+  margin: 16px 0;
+}
+.share-traits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+.share-trait {
+  background: white;
+  color: var(--pink-600);
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.share-footer {
+  font-size: 11px;
+  color: var(--brown-light);
+  margin-top: 12px;
+}
+.share-actions {
+  display: flex;
+  gap: 12px;
+}
+.share-actions button {
+  background: white;
+  color: var(--brown);
+  border: none;
+  padding: 12px 20px;
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 480px) {
+  .hero h1 { font-size: 30px; }
+  .question-text { font-size: 17px; }
+  .result-mbti { font-size: 40px; letter-spacing: 4px; }
+  .result-name { font-size: 22px; }
+}
+
+footer {
+  text-align: center;
+  padding: 30px 20px;
+  color: var(--brown-light);
+  font-size: 12px;
+}
+footer .heart { color: var(--pink-500); }
+</style>
+</head>
+<body>
+
+<div class="bg-decoration" id="bgDecoration"></div>
+
+<div class="container">
+
+  <!-- HOMEPAGE -->
+  <div id="homePage">
+    <div class="hero">
+      <div class="hero-emoji">🐱</div>
+      <h1>喵咪MBTI测试</h1>
+      <p class="subtitle">16道题，读懂你家的小毛球</p>
+      <div class="badge">✨ 已有 <span id="testCount">128,396</span> 位铲屎官完成测试</div>
+    </div>
+
+    <div class="intro-card">
+      <h2>🎀 关于这个测试</h2>
+      <p>每只猫咪都有独一无二的性格！这个测试基于MBTI的四大维度（外向/内向、实感/直觉、思考/情感、判断/知觉），通过观察你家猫咪的日常行为，帮你发现它真实的人格类型。</p>
+
+      <div class="intro-features">
+        <div class="feature-item">
+          <span class="icon">🎯</span>
+          <span class="label">16型人格</span>
+        </div>
+        <div class="feature-item">
+          <span class="icon">💡</span>
+          <span class="label">互动建议</span>
+        </div>
+        <div class="feature-item">
+          <span class="icon">📤</span>
+          <span class="label">一键分享</span>
+        </div>
+        <div class="feature-item">
+          <span class="icon">📚</span>
+          <span class="label">猫咪图鉴</span>
+        </div>
+      </div>
+
+      <button class="start-btn" onclick="startQuiz()">开始测试 🐾</button>
+      <button class="secondary-btn" onclick="showGallery()">查看16型猫咪图鉴</button>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="quizPage" class="quiz-page">
+    <div class="progress-bar-container">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+    <div class="progress-text">
+      第 <span class="current" id="currentQ">1</span> / <span id="totalQ">16</span> 题
+    </div>
+
+    <div class="question-card">
+      <div class="question-num" id="questionNum">第 1 题</div>
+      <div class="question-text" id="questionText"></div>
+      <div class="options" id="optionsList"></div>
+    </div>
+
+    <div class="quiz-nav">
+      <button class="nav-btn prev" id="prevBtn" onclick="prevQuestion()">← 上一题</button>
+      <button class="nav-btn next" id="nextBtn" onclick="nextQuestion()" disabled>下一题 →</button>
+    </div>
+  </div>
+
+  <!-- RESULT -->
+  <div id="resultPage" class="result-page">
+    <div class="result-hero">
+      <div class="result-emoji" id="resultEmoji">🐱</div>
+      <div class="result-mbti" id="resultMBTI">INFP</div>
+      <div class="result-name" id="resultName">小诗人猫</div>
+      <div class="result-tagline" id="resultTagline"></div>
+    </div>
+
+    <div class="result-section">
+      <div class="section-title">📊 人格维度分析</div>
+      <div class="dimension-bars" id="dimensionBars"></div>
+    </div>
+
+    <div class="result-section">
+      <div class="section-title">🎀 性格描述</div>
+      <div class="section-content" id="resultDesc"></div>
+    </div>
+
+    <div class="result-section">
+      <div class="section-title">✨ 性格特征</div>
+      <div class="trait-grid" id="resultTraits"></div>
+    </div>
+
+    <div class="result-section">
+      <div class="section-title">🧠 心理解读</div>
+      <div class="section-content" id="resultPsych"></div>
+    </div>
+
+    <div class="result-section">
+      <div class="section-title">💡 互动小贴士</div>
+      <ul class="tip-list" id="resultTips"></ul>
+    </div>
+
+    <div class="result-section">
+      <div class="section-title">💕 最配铲屎官</div>
+      <div class="match-card">
+        <div class="match-mbti" id="matchMBTI">ENFJ</div>
+        <div class="match-desc" id="matchDesc"></div>
+      </div>
+    </div>
+
+    <div class="action-buttons">
+      <button class="share-btn" onclick="generateShareCard()">📸 生成分享图</button>
+      <button class="secondary-btn" onclick="showGallery()">📚 查看16型猫咪图鉴</button>
+      <button class="secondary-btn" onclick="restart()">🔄 重新测试</button>
+    </div>
+  </div>
+
+  <!-- GALLERY -->
+  <div id="galleryPage" class="gallery-page">
+    <div class="gallery-header">
+      <h2>📚 16型猫咪图鉴</h2>
+      <p>点击任意类型查看详细介绍</p>
+    </div>
+    <div class="gallery-grid" id="galleryGrid"></div>
+    <button class="secondary-btn" style="margin-top: 24px;" onclick="goHome()">← 返回首页</button>
+  </div>
+
+  <!-- MODAL for gallery details -->
+  <div class="modal" id="detailModal">
+    <div class="modal-content" id="modalContent">
+      <button class="modal-close" onclick="closeModal()">×</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Share Card -->
+  <div id="shareCardContainer">
+    <div id="shareCard">
+      <div class="share-emoji" id="sCardEmoji">🐱</div>
+      <div class="share-mbti" id="sCardMBTI">INFP</div>
+      <div class="share-name" id="sCardName">小诗人猫</div>
+      <div class="share-tagline" id="sCardTagline"></div>
+      <div class="share-divider"></div>
+      <div class="share-traits" id="sCardTraits"></div>
+      <div class="share-footer">来自「喵咪MBTI测试」🐾<br>测出你家猫咪的性格</div>
+    </div>
+    <div class="share-actions">
+      <button onclick="downloadShareCard()">💾 保存图片</button>
+      <button onclick="closeShareCard()">关闭</button>
+    </div>
+  </div>
+
+  <footer>
+    Made with <span class="heart">❤</span> for 全世界的铲屎官们 · 2026
+  </footer>
+</div>
+
+<script>
+// ============== 题目数据 ==============
+const questions = [
+  // E/I dimension (外向 vs 内向)
+  {
+    text: "家里来了陌生人时，你的猫咪通常会：",
+    options: [
+      { emoji: "🐾", text: "跑出来打招呼或好奇地观察对方", value: "E" },
+      { emoji: "🙈", text: "立刻躲到床底/沙发下，很久才出来", value: "I" }
+    ]
+  },
+  {
+    text: "你长时间不在家，回家时它会：",
+    options: [
+      { emoji: "😻", text: "兴奋地围着你转，喵喵叫个不停", value: "E" },
+      { emoji: "😼", text: "远远看你一眼，淡定地继续做自己的事", value: "I" }
+    ]
+  },
+  {
+    text: "你家猫咪平常喵喵叫的频率：",
+    options: [
+      { emoji: "🗣️", text: "话超多，整天喵喵喵，仿佛在和我聊天", value: "E" },
+      { emoji: "🤫", text: "非常安静，几乎不叫，存在感很低调", value: "I" }
+    ]
+  },
+  {
+    text: "面对其他猫咪、狗狗或小动物时：",
+    options: [
+      { emoji: "🤝", text: "主动凑过去想互动玩耍", value: "E" },
+      { emoji: "👀", text: "保持距离，警惕地观察很久", value: "I" }
+    ]
+  },
+
+  // S/N dimension (实感 vs 直觉)
+  {
+    text: "给猫咪一个新玩具时，它会：",
+    options: [
+      { emoji: "🎾", text: "用熟悉的方式（追/咬）反复玩", value: "S" },
+      { emoji: "🔍", text: "尝试各种新奇玩法，研究它的每一面", value: "N" }
+    ]
+  },
+  {
+    text: "你家猫咪的探索欲是：",
+    options: [
+      { emoji: "🛋️", text: "喜欢熟悉的几个角落，路线很固定", value: "S" },
+      { emoji: "🗺️", text: "总想钻新地方，柜子、纸袋、缝隙都不放过", value: "N" }
+    ]
+  },
+  {
+    text: "当家里家具或物品摆放变了：",
+    options: [
+      { emoji: "😌", text: "几乎没反应，照常生活", value: "S" },
+      { emoji: "🤔", text: "立刻发现，会去研究、嗅闻很久", value: "N" }
+    ]
+  },
+  {
+    text: "看到一个空纸箱，你家猫咪会：",
+    options: [
+      { emoji: "📦", text: "钻进去舒服地待着睡觉", value: "S" },
+      { emoji: "🔬", text: "里里外外研究，要拆开看看里面有啥", value: "N" }
+    ]
+  },
+
+  // T/F dimension (思考 vs 情感)
+  {
+    text: "你心情低落或哭泣时，它的反应：",
+    options: [
+      { emoji: "😐", text: "该干嘛干嘛，似乎没察觉到我的情绪", value: "T" },
+      { emoji: "🥺", text: "会过来蹭你、舔你，安静地陪着", value: "F" }
+    ]
+  },
+  {
+    text: "它对你的整体态度是：",
+    options: [
+      { emoji: "😎", text: "很高冷，需要食物/玩耍时才理人", value: "T" },
+      { emoji: "🥰", text: "黏人精，时刻想要爱抚和陪伴", value: "F" }
+    ]
+  },
+  {
+    text: "当你假装哭泣或大声叫它名字：",
+    options: [
+      { emoji: "🙄", text: "抬眼看一下，继续做自己的事", value: "T" },
+      { emoji: "🏃", text: "立刻跑过来确认你的情况", value: "F" }
+    ]
+  },
+  {
+    text: "你抱它/摸它的时候，它通常：",
+    options: [
+      { emoji: "💨", text: "撑一会儿就挣脱，不喜欢被束缚", value: "T" },
+      { emoji: "💕", text: "享受很久，呼噜声不断，会主动钻进怀里", value: "F" }
+    ]
+  },
+
+  // J/P dimension (判断 vs 知觉)
+  {
+    text: "猫咪的吃饭时间：",
+    options: [
+      { emoji: "⏰", text: "非常准时，到点就蹲在饭碗前等", value: "J" },
+      { emoji: "🤷", text: "想吃就吃，没什么固定时间", value: "P" }
+    ]
+  },
+  {
+    text: "它睡觉的位置：",
+    options: [
+      { emoji: "🛏️", text: "几乎固定在某几个地方", value: "J" },
+      { emoji: "💤", text: "哪里都能睡，每天换地方", value: "P" }
+    ]
+  },
+  {
+    text: "猫砂盆使用习惯：",
+    options: [
+      { emoji: "✨", text: "非常爱干净，固定位置且整理整齐", value: "J" },
+      { emoji: "🌪️", text: "比较随性，偶尔砂子撒一地或乱拉", value: "P" }
+    ]
+  },
+  {
+    text: "对每天的活动安排：",
+    options: [
+      { emoji: "📅", text: "作息规律，每天固定时间玩耍/睡觉", value: "J" },
+      { emoji: "🎲", text: "完全看心情，不可预测的小猫", value: "P" }
+    ]
+  }
+];
+
+// ============== 16种猫咪人格 ==============
+const catTypes = {
+  "INTJ": {
+    emoji: "🐈‍⬛",
+    name: "战略家猫",
+    tagline: "孤高的小科学家，思考着如何统治世界",
+    description: "INTJ猫咪是高冷的智者。它通常独立而沉静，善于观察家里的一切，对环境变化非常敏锐。它会花大量时间思考（其实是在打盹），但每一次出击都精准而高效。这类猫咪不喜欢被打扰，但和它建立信任后，你会发现它有令人惊叹的智慧。",
+    traits: ["独立思考", "冷静观察", "目标明确", "深谋远虑", "高度敏感", "选择性社交"],
+    psychology: "INTJ猫咪的内心世界非常丰富。它对周围环境有着自己独特的理解和评判标准。它不会轻易表达感情，但一旦认定主人，就是终生的忠诚。这类猫咪可能因为太过独立而显得冷漠，其实是它对所有事物都需要“想清楚”才行动。",
+    tips: [
+      "不要强行抱它或频繁打扰，给它独处的空间",
+      "提供益智玩具（如食物迷宫、漏食球）满足它的智力需求",
+      "观察它主动靠近你的时刻，那是它给的最高礼遇",
+      "保持环境的稳定和秩序，它非常讨厌混乱",
+      "用安静的陪伴代替热情的互动"
+    ],
+    match: { mbti: "INTP", desc: "同样安静聪明的你，能给它最舒适的氛围" }
+  },
+  "INTP": {
+    emoji: "🤓",
+    name: "思考者猫",
+    tagline: "好奇的小研究员，万物皆可探索",
+    description: "INTP猫咪是家里的小哲学家，对一切充满好奇。它会盯着光斑看半小时，研究水滴的轨迹，或者长时间观察窗外的鸟。它独立思考，不喜欢被规则束缚，常常有出人意料的行为。",
+    traits: ["求知欲强", "独立自由", "异想天开", "灵活多变", "不爱社交", "聪明机敏"],
+    psychology: "INTP猫咪的大脑永远在运转。它需要不断的新鲜刺激来保持快乐，否则会感到无聊和压抑。它对世界保持距离感，不是冷漠而是在观察和分析。这种猫咪有自己的小世界，主人需要尊重它的“研究”。",
+    tips: [
+      "提供丰富多样的玩具和探索机会",
+      "经常变换玩具或家居布局保持新鲜感",
+      "不要打断它“研究”某个东西的过程",
+      "用智力游戏代替单调的逗猫棒",
+      "留出窗边空间让它观察外界"
+    ],
+    match: { mbti: "ENTP", desc: "充满创意的你能不断给它惊喜和新挑战" }
+  },
+  "ENTJ": {
+    emoji: "👑",
+    name: "指挥官猫",
+    tagline: "家里的小霸主，铲屎官请听令",
+    description: "ENTJ猫咪是天生的领导者，整个家都是它的领地。它会用各种方式“指挥”你：定时叫你起床、要求开罐头、禁止你坐它的位置。它自信而强势，是猫圈里的女王/国王。",
+    traits: ["天生领袖", "意志坚定", "目标明确", "自信霸气", "活动力强", "善于“管理”"],
+    psychology: "ENTJ猫咪有强烈的控制欲和领地意识。它需要感觉自己是主导者，这给它安全感。它对家庭有着深厚的责任感（在它眼里你是“它的人类”），会用自己的方式守护家。这种猫咪需要被“尊重”而不是被宠溺。",
+    tips: [
+      "建立稳定的规则，它会更有安全感",
+      "尊重它对某些位置/玩具的“所有权”",
+      "提供高处的猫爬架，满足它的领地视角",
+      "定时定量喂食，它喜欢有秩序的生活",
+      "适当的“妥协”让它觉得自己是赢家"
+    ],
+    match: { mbti: "ENFJ", desc: "温和坚定的你，能与它建立平等的盟友关系" }
+  },
+  "ENTP": {
+    emoji: "😼",
+    name: "辩论家猫",
+    tagline: "调皮捣蛋鬼，家里的快乐源泉",
+    description: "ENTP猫咪是家里的“事故制造机”。它精力充沛，脑洞清奇，会发明各种玩法：打翻水杯、解开抽屉、把卫生纸卷拆光。它聪明、机智、永不疲倦，是最让人哭笑不得的猫咪。",
+    traits: ["机智灵活", "活力四射", "破坏力强", "好奇心爆棚", "社交活跃", "永不无聊"],
+    psychology: "ENTP猫咪的“破坏行为”实际上是智力和精力的释放。它需要大量的刺激和挑战，否则会自己发明乐子（通常是你不想看到的）。它享受和你的“互动”，哪怕是被骂——只要有反应就行。这种猫咪需要被“消耗”才会乖。",
+    tips: [
+      "每天至少30分钟高强度互动游戏",
+      "把贵重物品收好（真的）",
+      "用解谜玩具消耗它的脑力",
+      "多准备几个抓挠用品防止家具遭殃",
+      "考虑再养一只猫陪它玩"
+    ],
+    match: { mbti: "ENTP", desc: "和它一样有趣的你，会和它创造无数欢乐回忆" }
+  },
+  "INFJ": {
+    emoji: "😇",
+    name: "提倡者猫",
+    tagline: "温柔的小天使，懂你所有心情",
+    description: "INFJ猫咪是最有共情能力的猫咪。它能精准捕捉你的情绪，难过时陪伴你，开心时和你一起雀跃。它温柔、深沉、有自己的小世界，对认定的人无比专一和忠诚。",
+    traits: ["共情力强", "温柔忠诚", "敏感细腻", "深思熟虑", "选择性亲密", "有灵性"],
+    psychology: "INFJ猫咪有着丰富的情感世界。它能感知到家里的氛围变化，对主人的情绪有惊人的准确度。它不是表面热情，但内心对家人的感情极深。这种猫咪需要稳定温暖的环境，激烈的争吵或环境变化会让它焦虑。",
+    tips: [
+      "保持家里的情绪氛围稳定平和",
+      "需要爱抚时它会主动来，不要强求",
+      "给它一个安全的“窝”作为情绪避风港",
+      "和它说话，它真的能感受到",
+      "搬家、换环境时给它足够的适应时间"
+    ],
+    match: { mbti: "INFJ", desc: "同样深情温柔的你，是它一生的灵魂伴侣" }
+  },
+  "INFP": {
+    emoji: "🌸",
+    name: "诗人猫",
+    tagline: "敏感的小文艺青年，活在自己的童话里",
+    description: "INFP猫咪像一个安静的小诗人。它喜欢望着窗外发呆几个小时，对落叶、阳光、影子都充满了兴趣。它温柔、害羞、富有想象力，会用自己独特的方式表达爱意。",
+    traits: ["温柔害羞", "富有想象", "内心丰富", "敏感善良", "理想主义", "独立审美"],
+    psychology: "INFP猫咪生活在自己丰富的内心世界中。它对外界刺激比较敏感，需要足够的安全感才会展现真实的自己。它的爱是深沉而内敛的，不像粘人精那样表达，但它选择待在你身边就是最大的告白。",
+    tips: [
+      "提供安静、舒适、有窗景的休息区",
+      "用温柔的声音和它说话",
+      "尊重它的“个人时间”",
+      "选择柔软温暖的猫窝和毯子",
+      "不要带它去太吵闹的环境"
+    ],
+    match: { mbti: "ISFP", desc: "同样温柔细腻的你，能读懂它无声的爱" }
+  },
+  "ENFJ": {
+    emoji: "🥰",
+    name: "暖心猫",
+    tagline: "治愈系毛球，家庭气氛担当",
+    description: "ENFJ猫咪是天生的暖男/暖女。它热情、贴心、善解人意，是家里所有人的开心果。它会主动关心每一个家庭成员，对客人也很友好，是社交场合的“猫缘担当”。",
+    traits: ["热情开朗", "善解人意", "社交达人", "暖心治愈", "乐于互动", "家庭核心"],
+    psychology: "ENFJ猫咪需要被需要的感觉。它从给予爱中获得快乐，是名副其实的“治愈系”。它对家庭关系非常重视，会努力维系家里的和谐氛围。这种猫咪不能长时间独处，会感到孤独和失落。",
+    tips: [
+      "每天保证充足的陪伴时间",
+      "如果经常加班，考虑再养一只猫",
+      "多和它说话、对视、抚摸",
+      "鼓励它的“亲人”行为",
+      "不要长时间冷落它"
+    ],
+    match: { mbti: "ESFJ", desc: "温暖体贴的你，是它甜蜜的依靠" }
+  },
+  "ENFP": {
+    emoji: "✨",
+    name: "活力猫",
+    tagline: "热情的小太阳，每天充满激情",
+    description: "ENFP猫咪是热情似火的小可爱。它对生活充满热爱，对每个新事物都兴奋不已。它喜欢和人互动，喜欢探索，喜欢一切有趣的事情。它的存在就像家里的小太阳，照亮每一天。",
+    traits: ["热情活泼", "社交达人", "好奇探索", "情感丰富", "创意无限", "永远好玩"],
+    psychology: "ENFP猫咪需要丰富的刺激和情感连接。它通过和外界的互动获得能量，喜欢被关注、被夸奖。它的情绪很容易表达——开心时尾巴翘上天，不开心时也会清楚表现。这种猫咪需要“陪伴+冒险”。",
+    tips: [
+      "每天安排不同的玩法保持新鲜感",
+      "夸奖它，它真的会更开心",
+      "带它探索家里的“新地方”",
+      "可以尝试用牵引绳带它出门",
+      "给它准备各种各样的玩具"
+    ],
+    match: { mbti: "ENFP", desc: "和它一样热爱生活的你，让它每天都开心" }
+  },
+  "ISTJ": {
+    emoji: "📋",
+    name: "守序猫",
+    tagline: "认真严谨的乖宝，最爱规律生活",
+    description: "ISTJ猫咪是最让人省心的乖宝宝。它作息规律，行为可预测，对家里的一切都按部就班。它不爱搞破坏，不爱无理取闹，是最适合上班族的“模范猫咪”。",
+    traits: ["守规矩", "可靠稳重", "作息规律", "低调内敛", "记性好", "认真严肃"],
+    psychology: "ISTJ猫咪通过规律和秩序获得安全感。它对环境变化非常敏感，喜欢一切都“按计划进行”。它不是冷漠，而是用稳定的陪伴表达爱意。这种猫咪是真正意义上的“老实猫”，但内心同样需要被关注。",
+    tips: [
+      "建立并保持稳定的喂食、玩耍时间表",
+      "不要随意改变它常用物品的位置",
+      "搬家或大改动需要很长适应时间",
+      "用“规律”的方式表达爱（每晚固定的抚摸时间）",
+      "它的情感不外露但很深"
+    ],
+    match: { mbti: "ISFJ", desc: "稳重可靠的你，给它最需要的安全感" }
+  },
+  "ISFJ": {
+    emoji: "🤱",
+    name: "守护猫",
+    tagline: "温柔的守护者，默默爱着家人",
+    description: "ISFJ猫咪是家里默默无闻的守护者。它温柔、体贴、有强烈的家庭意识，会安静地陪伴你，关心家里的每个成员。它不张扬不闹腾，但它的爱深沉而持久。",
+    traits: ["温柔体贴", "默默守护", "家庭至上", "安静陪伴", "记忆力好", "极有耐心"],
+    psychology: "ISFJ猫咪把家人放在心里最重要的位置。它擅长察言观色，但表达方式很含蓄——比如安静地坐在你脚边、默默蹭你的腿。它害怕家人之间的争吵，更害怕被忽视。这种猫咪需要被看见、被珍惜。",
+    tips: [
+      "每天主动给它一段专属时间",
+      "察觉它的“小心思”（爱蹭你=想被注意）",
+      "保持家里的和谐氛围",
+      "多用言语夸奖它",
+      "记住它喜欢的位置和习惯"
+    ],
+    match: { mbti: "ENFJ", desc: "懂得欣赏温柔的你，让它感受到被珍视" }
+  },
+  "ESTJ": {
+    emoji: "🏛️",
+    name: "管家猫",
+    tagline: "井井有条的家庭管理者",
+    description: "ESTJ猫咪是家里实实在在的“管理者”。它会监督你的日常作息，提醒你该做什么。它有原则、有威严，对家庭事务非常上心。这种猫咪给你一种“有它在家很放心”的感觉。",
+    traits: ["有原则", "有责任感", "组织能力强", "守时守规", "实干派", "权威感"],
+    psychology: "ESTJ猫咪需要在家庭中有“地位感”。它通过维护秩序和规则获得满足感。它不是高冷，而是在用自己的方式负责。这种猫咪虽然看起来强势，但内心也希望被尊重和认可。",
+    tips: [
+      "建立明确的“家规”它会更安心",
+      "尊重它的“管理”行为，不要随意打乱",
+      "定时定点的生活作息很重要",
+      "用“赞赏”代替“宠溺”",
+      "让它感觉自己在家庭中是重要成员"
+    ],
+    match: { mbti: "ESTJ", desc: "条理分明的你，和它会成为最棒的搭档" }
+  },
+  "ESFJ": {
+    emoji: "💖",
+    name: "社交猫",
+    tagline: "迷人的社交达人，所有人的心头宝",
+    description: "ESFJ猫咪是天生的社交明星。它热情友好，喜欢和人接触，对客人也很欢迎。它情感丰富，会主动表达爱意，是名副其实的“撒娇精”。",
+    traits: ["热情友好", "情感丰富", "社交活跃", "撒娇高手", "粘人甜美", "家庭中心"],
+    psychology: "ESFJ猫咪需要持续的关注和情感反馈。它通过给予爱和接受爱获得幸福感。它非常在意主人的态度，被冷落会很伤心。这种猫咪是“爱的化身”，需要一个能给它充分回应的家庭。",
+    tips: [
+      "每天高质量的陪伴时间必不可少",
+      "回应它的撒娇，让它感受到爱",
+      "可以多带它见见亲友",
+      "保持家庭氛围温馨",
+      "不要长时间出差或冷落它"
+    ],
+    match: { mbti: "ESFJ", desc: "同样温暖的你，会和它甜蜜到化掉" }
+  },
+  "ISTP": {
+    emoji: "🥷",
+    name: "猎手猫",
+    tagline: "酷酷的独行侠，潜伏的小忍者",
+    description: "ISTP猫咪是冷静的猎手。它行动敏捷、精准、安静，是天生的捕鼠/捕蟑能手。它独立自主，不爱黏人，但当你有需要时，它会用自己的方式陪伴你。",
+    traits: ["敏捷沉静", "独立自主", "动手能力强", "冷静果断", "实干派", "酷感十足"],
+    psychology: "ISTP猫咪追求自由和独立。它通过行动表达自己，不喜欢过多的言语和情感纠缠。它的爱是“行动派”——会把猎物（玩具老鼠）送给你，会在你身边静静陪伴。这种猫咪最讨厌被束缚。",
+    tips: [
+      "提供宽敞的活动空间，特别是垂直空间",
+      "互动玩具比抱抱更受欢迎",
+      "尊重它的独立性，不要强行亲昵",
+      "提供逗猫棒、激光笔等“狩猎”玩具",
+      "它的“礼物”（玩具/虫子）是最高的爱"
+    ],
+    match: { mbti: "INTJ", desc: "懂得保持距离的你，是它最舒适的伙伴" }
+  },
+  "ISFP": {
+    emoji: "🎨",
+    name: "艺术家猫",
+    tagline: "文艺的小清新，活在美的世界里",
+    description: "ISFP猫咪是温柔的艺术家。它对美的事物有独特的感知力——会被花香吸引，会喜欢音乐，会盯着光影发呆。它温柔害羞，但有自己的坚持，是最让人怜爱的小毛球。",
+    traits: ["温柔害羞", "感性细腻", "审美独特", "灵巧优雅", "情感深沉", "文艺气息"],
+    psychology: "ISFP猫咪用感官体验世界。它对气味、声音、触感都很敏感，需要一个“感官友好”的环境。它的情感深沉但内敛，不擅长表达，需要主人主动去感知。这种猫咪需要被温柔以待。",
+    tips: [
+      "营造柔和的家居氛围（柔光、轻音乐）",
+      "选择优质柔软的睡垫和毯子",
+      "用温柔的语调和它交流",
+      "可以试试猫薄荷、木天蓼等",
+      "给它欣赏窗景的位置"
+    ],
+    match: { mbti: "INFP", desc: "同样有审美的你，能创造它最爱的家" }
+  },
+  "ESTP": {
+    emoji: "🎯",
+    name: "玩咖猫",
+    tagline: "行动派玩家，每天都在冒险",
+    description: "ESTP猫咪是真正的行动派。它精力旺盛、反应迅速、喜欢挑战。它会跳上跳下、追逐一切移动的东西、毫不犹豫地探索新领域。这种猫咪让生活永远不会无聊。",
+    traits: ["精力旺盛", "反应敏捷", "勇敢无畏", "活在当下", "爱冒险", "运动健将"],
+    psychology: "ESTP猫咪需要大量的体力和精神消耗。它对刺激上瘾，无聊是它最大的敌人。它通过身体活动获得满足感，被关在小空间里会让它非常痛苦。这种猫咪需要“运动健身房”般的家。",
+    tips: [
+      "提供多层猫爬架和跳台",
+      "每天高强度逗猫棒互动",
+      "考虑训练它做一些技能（接飞盘、击掌）",
+      "可以尝试牵引绳出门散步",
+      "玩具要常换常新"
+    ],
+    match: { mbti: "ESTP", desc: "活力十足的你，能跟上它的冒险节奏" }
+  },
+  "ESFP": {
+    emoji: "🌟",
+    name: "明星猫",
+    tagline: "舞台中心的Star，万人迷网红体质",
+    description: "ESFP猫咪是天生的网红。它表情丰富、动作搞怪、喜欢被关注。它会主动表演各种“节目”博取你的注意，是朋友圈/视频里的明星。这种猫咪让你的生活充满欢笑。",
+    traits: ["表演型人格", "活泼搞笑", "喜爱关注", "情感外露", "社交达人", "天生喜剧人"],
+    psychology: "ESFP猫咪通过吸引关注获得满足感。它情感外露，喜欢和人互动，是真正的“开心果”。它不喜欢独处，需要源源不断的陪伴和回应。这种猫咪适合家里“很热闹”的环境。",
+    tips: [
+      "多陪它玩，多回应它的“表演”",
+      "可以多拍照拍视频，它会很享受",
+      "家里有客人时它会很开心",
+      "准备各种声音/光影玩具",
+      "夸它最美，它真的会知道"
+    ],
+    match: { mbti: "ENFP", desc: "热情开朗的你，是它最忠实的“粉丝”" }
+  }
+};
+
+// ============== Quiz Logic ==============
+let currentQuestion = 0;
+let answers = [];
+let selectedOption = null;
+
+function startQuiz() {
+  document.getElementById('homePage').style.display = 'none';
+  document.getElementById('galleryPage').style.display = 'none';
+  document.getElementById('resultPage').style.display = 'none';
+  document.getElementById('quizPage').style.display = 'block';
+  currentQuestion = 0;
+  answers = [];
+  loadQuestion();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function loadQuestion() {
+  const q = questions[currentQuestion];
+  document.getElementById('questionNum').textContent = `第 ${currentQuestion + 1} 题`;
+  document.getElementById('questionText').textContent = q.text;
+  document.getElementById('currentQ').textContent = currentQuestion + 1;
+  document.getElementById('totalQ').textContent = questions.length;
+
+  const progress = ((currentQuestion + 1) / questions.length) * 100;
+  document.getElementById('progressBar').style.width = progress + '%';
+
+  const optionsList = document.getElementById('optionsList');
+  optionsList.innerHTML = '';
+
+  q.options.forEach((opt, idx) => {
+    const div = document.createElement('button');
+    div.className = 'option';
+    div.innerHTML = `<span class="option-emoji">${opt.emoji}</span><span>${opt.text}</span>`;
+    if (answers[currentQuestion] === idx) {
+      div.classList.add('selected');
+      selectedOption = idx;
+    }
+    div.onclick = () => selectOption(idx, div);
+    optionsList.appendChild(div);
+  });
+
+  selectedOption = answers[currentQuestion] !== undefined ? answers[currentQuestion] : null;
+  document.getElementById('prevBtn').disabled = currentQuestion === 0;
+  document.getElementById('nextBtn').disabled = selectedOption === null;
+  document.getElementById('nextBtn').textContent = currentQuestion === questions.length - 1 ? '查看结果 ✨' : '下一题 →';
+}
+
+function selectOption(idx, el) {
+  document.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedOption = idx;
+  answers[currentQuestion] = idx;
+  document.getElementById('nextBtn').disabled = false;
+}
+
+function nextQuestion() {
+  if (selectedOption === null) return;
+  if (currentQuestion < questions.length - 1) {
+    currentQuestion++;
+    loadQuestion();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } else {
+    showResult();
+  }
+}
+
+function prevQuestion() {
+  if (currentQuestion > 0) {
+    currentQuestion--;
+    loadQuestion();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+function calculateMBTI() {
+  const counts = { E:0, I:0, S:0, N:0, T:0, F:0, J:0, P:0 };
+  answers.forEach((ans, i) => {
+    const value = questions[i].options[ans].value;
+    counts[value]++;
+  });
+
+  const mbti =
+    (counts.E >= counts.I ? 'E' : 'I') +
+    (counts.S >= counts.N ? 'S' : 'N') +
+    (counts.T >= counts.F ? 'T' : 'F') +
+    (counts.J >= counts.P ? 'J' : 'P');
+
+  return { mbti, counts };
+}
+
+function showResult() {
+  const { mbti, counts } = calculateMBTI();
+  const type = catTypes[mbti];
+
+  document.getElementById('quizPage').style.display = 'none';
+  document.getElementById('resultPage').style.display = 'block';
+
+  document.getElementById('resultEmoji').textContent = type.emoji;
+  document.getElementById('resultMBTI').textContent = mbti;
+  document.getElementById('resultName').textContent = type.name;
+  document.getElementById('resultTagline').textContent = '"' + type.tagline + '"';
+  document.getElementById('resultDesc').textContent = type.description;
+  document.getElementById('resultPsych').textContent = type.psychology;
+
+  // Traits
+  const traitsEl = document.getElementById('resultTraits');
+  traitsEl.innerHTML = '';
+  type.traits.forEach(t => {
+    const div = document.createElement('div');
+    div.className = 'trait-tag';
+    div.textContent = t;
+    traitsEl.appendChild(div);
+  });
+
+  // Tips
+  const tipsEl = document.getElementById('resultTips');
+  tipsEl.innerHTML = '';
+  type.tips.forEach(t => {
+    const li = document.createElement('li');
+    li.innerHTML = `<span>${t}</span>`;
+    tipsEl.appendChild(li);
+  });
+
+  // Match
+  document.getElementById('matchMBTI').textContent = type.match.mbti;
+  document.getElementById('matchDesc').textContent = type.match.desc;
+
+  // Dimensions
+  const dimsEl = document.getElementById('dimensionBars');
+  dimsEl.innerHTML = '';
+  const pairs = [
+    { left: 'E 外向', right: 'I 内向', l: counts.E, r: counts.I },
+    { left: 'S 实感', right: 'N 直觉', l: counts.S, r: counts.N },
+    { left: 'T 思考', right: 'F 情感', l: counts.T, r: counts.F },
+    { left: 'J 判断', right: 'P 知觉', l: counts.J, r: counts.P }
+  ];
+  pairs.forEach(p => {
+    const total = p.l + p.r;
+    const leftPct = (p.l / total) * 100;
+    const winner = p.l >= p.r ? 'left' : 'right';
+    const row = document.createElement('div');
+    row.className = 'dim-row';
+    row.innerHTML = `
+      <div class="dim-label ${winner === 'left' ? 'left' : ''}">${p.left}</div>
+      <div class="dim-bar"><div class="dim-fill" style="width:${leftPct}%"></div></div>
+      <div class="dim-label ${winner === 'right' ? 'left' : ''}">${p.right}</div>
+    `;
+    dimsEl.appendChild(row);
+  });
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  // Increment counter
+  const stored = parseInt(localStorage.getItem('catTestCount') || '128396');
+  localStorage.setItem('catTestCount', stored + 1);
+}
+
+function restart() {
+  currentQuestion = 0;
+  answers = [];
+  goHome();
+}
+
+function goHome() {
+  document.getElementById('quizPage').style.display = 'none';
+  document.getElementById('resultPage').style.display = 'none';
+  document.getElementById('galleryPage').style.display = 'none';
+  document.getElementById('homePage').style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ============== Gallery ==============
+function showGallery() {
+  document.getElementById('homePage').style.display = 'none';
+  document.getElementById('quizPage').style.display = 'none';
+  document.getElementById('resultPage').style.display = 'none';
+  document.getElementById('galleryPage').style.display = 'block';
+
+  const grid = document.getElementById('galleryGrid');
+  grid.innerHTML = '';
+
+  Object.keys(catTypes).forEach(key => {
+    const t = catTypes[key];
+    const div = document.createElement('div');
+    div.className = 'gallery-item';
+    div.innerHTML = `
+      <span class="g-emoji">${t.emoji}</span>
+      <div class="g-mbti">${key}</div>
+      <div class="g-name">${t.name}</div>
+    `;
+    div.onclick = () => showDetail(key);
+    grid.appendChild(div);
+  });
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function showDetail(mbti) {
+  const t = catTypes[mbti];
+  const modal = document.getElementById('detailModal');
+  const body = document.getElementById('modalBody');
+
+  body.innerHTML = `
+    <div style="text-align:center; margin-bottom:20px;">
+      <div style="font-size:80px;">${t.emoji}</div>
+      <div style="font-size:36px; font-weight:900; background:linear-gradient(135deg, #ff6b9d, #f5c265); -webkit-background-clip:text; -webkit-text-fill-color:transparent; letter-spacing:5px;">${mbti}</div>
+      <div style="font-size:22px; font-weight:800; color:#6b4f47; margin-top:4px;">${t.name}</div>
+      <div style="font-size:13px; color:#ff6b9d; font-style:italic; margin-top:6px;">"${t.tagline}"</div>
+    </div>
+    <div style="font-size:14px; color:#6b4f47; line-height:1.8; margin-bottom:16px;">${t.description}</div>
+    <div style="font-size:15px; font-weight:800; color:#e8568a; margin-bottom:10px;">✨ 性格特征</div>
+    <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-bottom:16px;">
+      ${t.traits.map(tt => `<div style="background:#fff5f7; color:#e8568a; padding:8px 10px; border-radius:12px; font-size:12px; font-weight:600; text-align:center; border:1px solid #ffc8d8;">${tt}</div>`).join('')}
+    </div>
+    <div style="font-size:15px; font-weight:800; color:#e8568a; margin-bottom:10px;">🧠 心理解读</div>
+    <div style="font-size:14px; color:#6b4f47; line-height:1.8; margin-bottom:16px;">${t.psychology}</div>
+    <div style="font-size:15px; font-weight:800; color:#e8568a; margin-bottom:10px;">💕 最配铲屎官</div>
+    <div style="background:linear-gradient(135deg,#fff5f7,#fff0e0); padding:16px; border-radius:14px; text-align:center;">
+      <div style="font-size:24px; font-weight:800; color:#e8568a; letter-spacing:3px;">${t.match.mbti}</div>
+      <div style="font-size:12px; color:#9c7c73; margin-top:4px;">${t.match.desc}</div>
+    </div>
+  `;
+
+  modal.classList.add('active');
+}
+
+function closeModal() {
+  document.getElementById('detailModal').classList.remove('active');
+}
+
+// ============== Share Card ==============
+function generateShareCard() {
+  const { mbti } = calculateMBTI();
+  const type = catTypes[mbti];
+
+  document.getElementById('sCardEmoji').textContent = type.emoji;
+  document.getElementById('sCardMBTI').textContent = mbti;
+  document.getElementById('sCardName').textContent = type.name;
+  document.getElementById('sCardTagline').textContent = '"' + type.tagline + '"';
+
+  const traitsEl = document.getElementById('sCardTraits');
+  traitsEl.innerHTML = '';
+  type.traits.slice(0, 4).forEach(t => {
+    const span = document.createElement('span');
+    span.className = 'share-trait';
+    span.textContent = t;
+    traitsEl.appendChild(span);
+  });
+
+  document.getElementById('shareCardContainer').classList.add('active');
+}
+
+function closeShareCard() {
+  document.getElementById('shareCardContainer').classList.remove('active');
+}
+
+function downloadShareCard() {
+  // Try Web Share API first (mobile)
+  if (navigator.share) {
+    navigator.share({
+      title: '我家猫咪的MBTI测试结果',
+      text: `我家猫咪是 ${document.getElementById('sCardMBTI').textContent} ${document.getElementById('sCardName').textContent}！来测测你家的吧～`,
+      url: window.location.href
+    }).catch(() => {
+      // Fallback to alert
+      alert('请截图保存分享卡片📸\n或长按图片保存');
+    });
+  } else {
+    alert('请截图保存分享卡片📸\n（电脑用户可以使用 Win+Shift+S 或 Cmd+Shift+4）');
+  }
+}
+
+// ============== Background decorations ==============
+function createPawPrints() {
+  const container = document.getElementById('bgDecoration');
+  const paws = ['🐾', '🐱', '🐈', '💕', '✨', '🌸'];
+  for (let i = 0; i < 15; i++) {
+    const paw = document.createElement('div');
+    paw.className = 'paw';
+    paw.textContent = paws[Math.floor(Math.random() * paws.length)];
+    paw.style.left = Math.random() * 100 + '%';
+    paw.style.animationDelay = Math.random() * 20 + 's';
+    paw.style.animationDuration = (15 + Math.random() * 15) + 's';
+    paw.style.fontSize = (16 + Math.random() * 24) + 'px';
+    container.appendChild(paw);
+  }
+}
+
+// Init
+createPawPrints();
+
+// Persist test count
+const stored = localStorage.getItem('catTestCount');
+if (stored) {
+  document.getElementById('testCount').textContent = parseInt(stored).toLocaleString();
+}
+
+// Close modal on outside click
+document.getElementById('detailModal').addEventListener('click', (e) => {
+  if (e.target.id === 'detailModal') closeModal();
+});
+</script>
+
+</body>
+</html>
